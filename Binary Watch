@@ -1,3 +1,59 @@
+//Optimal Solution
+//Time-O(12*60)=O(1) , bcoz ranges are fixed, auxiliary space -O(1),output space - O(R)
+//Here led weights are powers of 2 , so bitcount works here
+//Enumeration=Generate all possibilities+Check each possibility
+class Solution {
+
+    public List<String> readBinaryWatch(int turnedOn) {
+        List<String> result=new ArrayList<>();
+        for(int hours=0;hours<12;hours++){
+            for(int minutes=0;minutes<60;minutes++){
+                int totalBits=Integer.bitCount(hours)+Integer.bitCount(minutes);
+                if(totalBits==turnedOn){
+                    result.add(hours+":"+(minutes<10? "0":"")+minutes);
+                }
+            }
+        }
+        return result;
+    }
+    
+}
+
+//Ideal solution-cleaner way- 10 leds in one array
+/Time-(2^10)
+//auxiliary space-O(10), output space-O(R) = no.of valid times generated
+class Solution {
+    List<String> result=new ArrayList<>();
+    int[] leds={8,4,2,1,32,16,8,4,2,1};
+    public List<String> readBinaryWatch(int turnedOn) {
+        backtrack(0,turnedOn,0,0);
+        return result;
+        
+    }
+    void backtrack(int index,int remaining,int hours,int minutes){
+        if(remaining==0){
+            if(hours<12 && minutes<60){
+                result.add(hours+":"+(minutes<10? "0":"")+minutes);
+            }
+            return;
+        }
+        if(index==10){
+            return;
+        }
+        //TURN ON CURRENT LED
+        if(index<4){
+            backtrack(index+1,remaining-1,hours+leds[index],minutes);
+        }else{
+            backtrack(index+1,remaining-1,hours,minutes+leds[index]);
+        }
+        //keep current led off;
+        backtrack(index+1,remaining,hours,minutes);
+    }
+    
+}
+
+//Time-(2^10)(leds 4+6)
+//auxiliary space-O(10), output space-O(R) = no.of valid times generated
 class Solution {
     public List<String> readBinaryWatch(int turnedOn) {
         int[] h={8,4,2,1};
