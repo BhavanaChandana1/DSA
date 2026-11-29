@@ -1,0 +1,37 @@
+//Optimal-Bit manipulation - time- O(1),space-O(1)
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+       if(n<=0){
+        return false;
+       }
+       return (n&(n-1))==0;
+       
+    }
+}
+//Time-O(1),Space-O(1)-Ideal-Java built in method bitCount
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+       if(n<=0){
+        return false;
+       }
+       return Integer.bitCount(n)==1;
+       
+    }
+}
+
+//Recursion- time-O(log n) divides n/2 , space-O(log n)- recursive callstack
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        if(n<=0){
+            return false;
+        }
+
+        if(n==1){
+            return true;
+        }
+        if(n%2!=0){
+           return false;
+        }
+        return istrueCheck(n/2);    
+    }
+}
