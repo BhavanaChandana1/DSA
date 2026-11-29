@@ -1,0 +1,29 @@
+//Optimal-time-O(catalan num * 2n)-every valid answer has 2n chars, converting string builder to string takes O(n) time
+//auxiliary space-O(2n)-O(n)-recursion call depth
+//output space-O(cat*2n)- no.of combinations - cat, length of each 2n, so O(catalan num * 2n)
+class Solution {
+    public List<String> generateParenthesis(int n) {
+        List<String> result= new ArrayList();
+       return generateValid(n,n,new StringBuilder(),result);
+        
+    }
+    public List<String> generateValid(int open,int close,StringBuilder s,List<String>result){
+        if(open==0 && close==0){
+            result.add(s.toString());
+        }
+
+        if(open>0){
+            s.append('(');
+            generateValid(open-1,close,s,result);
+            s.deleteCharAt(s.length()-1);
+        }
+        if(close>open){
+            s.append(')');
+            generateValid(open,close-1,s,result);
+            s.deleteCharAt(s.length()-1);
+        
+    }
+        return result;
+
+    }
+}
