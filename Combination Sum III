@@ -1,3 +1,40 @@
+//optimal using array , same complexity as arraylist
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> result=new ArrayList<>();
+        int[] current=new int[k];
+        backTrack(1,0,k,n,current,result);
+        return result; 
+    }
+    private void backTrack(int start,int index, int k,int n,int[] current, List<List<Integer>> result){
+        if(index==k && n==0){
+            List<Integer> temp=new ArrayList<>();
+            for(int i=0;i,k;i++){
+                temp.add(current[i]);
+            }
+            result.add(temp);
+            return;
+        }
+        //pruning 1- too many elements or invalid target
+        if(index==k || n<=0){
+            return;
+        }
+        //pruning 2-not enough numbers remaining
+       if(10-start<k-index){
+            return;
+       }
+       for(int i=start;i<=9;i++){
+        if(i>n){ //pruning 3 n too small
+            break;
+        }
+            current[index]=i;
+            backTrack(i+1,index+1,k,n-i,current,result);
+            //undo is not required explicitly for an array
+            //the next recursive call overwrites this index
+            
+       }
+    }
+}
 //Optimal-for loop pruning(pruning reduces unnecessary exploration in practice ,but it doesn't change the worst case asymptotic time complexity)
 //time -O(k*C(9,k)),auxiliary - O(k), output space-O(R,k)
 class Solution {
