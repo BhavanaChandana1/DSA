@@ -1,0 +1,85 @@
+//optimal backtracking with pruning (pruning-cutting off branch of recursion tree when you know that branch can't produce valid ans)
+//time-O(k*C(n,k)), auxiliary space-O(k)
+class Solution {
+    public List<List<Integer>> combine(int n, int k) {
+        List<List<Integer>> result=new ArrayList<>();
+        backtrack(1,n,k,new ArrayList<>(),result);
+        return result;
+        
+    }
+   private void backtrack(int start, int n, int k, List<Integer> current,List<List<Integer>> result) {
+        if(current.size()==k){ //base
+            result.add(new ArrayList<>(current));
+            return;
+
+
+        }
+       int remaining=k-current.size();
+        for(int i=start;i<=n-remaining+1;i++){
+            current.add(i);
+            //explore
+            backtrack(i+1,n,k,current,result);
+            //undo
+            current.remove(current.size()-1);
+        }
+        }
+        
+        
+}
+
+//Loop based backtracking - ideal
+//time-O(2^n+k(C(n, k), auxiliary space-O(k)
+class Solution {
+    public List<List<Integer>> combine(int n, int k) {
+        List<List<Integer>> result=new ArrayList<>();
+        backtrack(1,n,k,new ArrayList<>(),result);
+        return result;
+        
+    }
+   private void backtrack(int start, int n, int k, List<Integer> current,List<List<Integer>> result) {
+        if(current.size()==k){ //base
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        //explore possible choices
+        for(int i=start;i<=n;i++){
+            //choose
+            current.add(i);
+            //explore
+            backtrack(i+1,n,k,current,result);
+            //undo
+            current.remove(current.size()-1);
+        }
+        }
+        
+        
+}
+
+//Include/Exclude Recursion(Backtracking)
+//time complexity-O(2^n + kC(n,k))-->kC(n,k) copying all completed combinations into result each of length k
+//auxiliary space-O(n) recursion stack O(n) temporary list O(k), output list - O(kC(n,k))
+class Solution {
+    public List<List<Integer>> combine(int n, int k) {
+        List<List<Integer>> result=new ArrayList<>();
+        return allCombine(1,n,k,new ArrayList<>(),result);
+     
+        
+    }
+    public List<List<Integer>> allCombine(int i, int n, int k, List<Integer> r,List<List<Integer>> result) {
+        if(r.size()==k){
+            result.add(new ArrayList<>(r));
+            return result;
+        }
+        if(i<=n){
+        r.add(i);
+        allCombine(i+1,n,k,r,result);
+        r.remove(r.size()-1);
+        allCombine(i+1,n,k,r,result);
+       
+        }
+        
+        return result;
+        }
+        
+        
+}
