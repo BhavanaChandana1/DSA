@@ -1,0 +1,168 @@
+//Optimal-for loop pruning(pruning reduces unnecessary exploration in practice ,but it doesn't change the worst case asymptotic time complexity)
+//time -O(k*C(9,k)),auxiliary - O(k), output space-O(R,k)
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> result=new ArrayList<>();
+        backTrack(1,k,n,new ArrayList<>(),result);
+        return result; 
+    }
+    private void backTrack(int start, int k,int n,List<Integer> current, List<List<Integer>> result){
+        if(current.size()==k && n==0){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        //pruning 1- too many elements or invalid target
+        if(current.size()>=k || n<=0){
+            return;
+        }
+        //pruning 2-not enough numbers remaining
+       if(10-start<k-current.size()){
+            return;
+       }
+       for(int i=start;i<=9;i++){
+        if(i>n){ //pruning 3 n too small
+            break;
+        }
+            current.add(i);
+            backTrack(i+1,k,n-i,current,result);
+            current.remove(current.size()-1);
+       }
+    }
+}
+//For loop bracking - time-O(k*C(9,k)), auxiliary space-O(k),output storage -O(Rk)
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> result=new ArrayList<>();
+        backTrack(1,k,n,new ArrayList<>(),result);
+        return result;
+        
+    }
+    private void backTrack(int start, int k,int n,List<Integer> current, List<List<Integer>> result){
+        if(current.size()==k && n==0){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        if(current.size()==k || n<=0){
+            return;
+        }
+       
+       for(int i=start;i<=9;i++){
+            current.add(i);
+            backTrack(i+1,k,n-i,current,result);
+            current.remove(current.size()-1);
+       }
+        }
+    }
+
+//include/exclude backtracking -time O(2^9+Rk) -r no.of valid combinations,k=required no.of elements, auxiliary space-O(k),storage-O(Rk)
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> result=new ArrayList<>();
+        backTrack(1,k,n,new ArrayList<>(),result);
+        return result;
+        
+    }
+    private void backTrack(int start, int k,int n,List<Integer> current, List<List<Integer>> result){
+        if(current.size()==k && n==0){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+       if(start>9 || current.size()>k || n<0){
+        return;
+       }
+       
+        current.add(start);
+        backTrack(start+1,k,n-start,current,result);
+        current.remove(current.size()-1);
+        backTrack(start+1,k,n,current,result);
+       
+            
+
+        }
+    }
+
+
+//optimal
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> result=new ArrayList<>();
+        backTrack(1,k,n,new ArrayList<>(),result,0);
+        return result;
+        
+    }
+    private void backTrack(int start, int k,int n,List<Integer> current, List<List<Integer>> result,int sum){
+        if(current.size()==k && sum==n){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+       int remaining=k-current.size();
+       for(int i=start;i<=9-remaining+1;i++){
+        if(sum+i<=n){
+            current.add(i);
+            sum+=i;
+            backTrack(i+1,k,n,current,result,sum);
+            sum-=i;
+            current.remove(current.size()-1);
+            
+        }
+       }
+            
+
+        }
+    }
+
+//ideal
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> result=new ArrayList<>();
+        backTrack(1,k,n,new ArrayList<>(),result,0);
+        return result;
+        
+    }
+    private void backTrack(int start, int k,int n,List<Integer> current, List<List<Integer>> result,int sum){
+        if(current.size()==k && sum==n){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+       
+       for(int i=start;i<=9;i++){
+        if(sum+i<=n){
+            current.add(i);
+            sum+=i;
+            backTrack(i+1,k,n,current,result,sum);
+            sum-=i;
+            current.remove(current.size()-1);
+            
+        }
+       }
+            
+
+        }
+    }
+
+//my
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> result=new ArrayList<>();
+        backTrack(1,k,n,new ArrayList<>(),result,0);
+        return result;
+        
+    }
+    private void backTrack(int start, int k,int n,List<Integer> current, List<List<Integer>> result,int sum){
+        if(current.size()==k && sum==n){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+       
+       if(start<=9 && sum+start<=n){
+        current.add(start);
+        sum+=start;
+        backTrack(start+1,k,n,current,result,sum);
+        sum-=start;
+        current.remove(current.size()-1);
+        backTrack(start+1,k,n,current,result,sum);
+       }
+            
+
+        }
+    }
