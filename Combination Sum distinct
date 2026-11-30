@@ -1,0 +1,50 @@
+//OptimalApproach-Sorting+Backtracking pruning
+//time - O(n log n+n^T/M),auxiliary space-O(T/M)
+class Solution {
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> result =new ArrayList<>();
+        Arrays.sort(candidates);
+        distinctCombination(0,candidates,target,new ArrayList<>(),result);
+        return result;   
+    }
+    private void distinctCombination(int i,int[] candidates, int target,List<Integer> current,List<List<Integer>> result){
+        if(target==0){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        for(int j=i;j<candidates.length;j++){
+            //pruning
+            if(candidates[j]>target){
+                break;
+            }
+            current.add(candidates[j]);
+            distinctCombination(j,candidates,target-candidates[j],current,result);
+            current.remove(current.size()-1);
+        }
+    }
+}
+
+//basic approach
+//time complexity - L=T/M - O(N^T/M)--->n=no.of cndi , m= minimum candidate, t=target
+//auxiliary-O(T/M) for recursion and current combination ,output space - depends on number and size of valid combinations
+class Solution {
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> result =new ArrayList<>();
+        distinctCombination(0,candidates,target,new ArrayList<>(),result);
+        return result;   
+    }
+    private void distinctCombination(int i,int[] candidates, int target,List<Integer> current,List<List<Integer>> result){
+        if(target==0){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        if(target<0 || i>=candidates.length){
+            return;
+        }
+            current.add(candidates[i]);
+            distinctCombination(i,candidates,target-candidates[i],current,result);
+            current.remove(current.size()-1);
+            distinctCombination(i+1,candidates,target,current,result);
+
+    }
+}
