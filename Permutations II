@@ -1,0 +1,64 @@
+//Optimal approach-Backtracking+Sorting+Usedarray+Duplicate skipping
+//time-(O(n log n+n*k) sorting- nlog n, backtracting - n*k, k=n!/f1*f2!*..*fm! , auxiliary-O(n),output-O(n*k)
+//in worst case when all elements distinct - time- O(n*n!)
+class Solution {
+    public List<List<Integer>> permuteUnique(int[] nums) {
+        List<List<Integer>> result=new ArrayList<>();
+        Arrays.sort(nums);
+        boolean[] used = new boolean[nums.length];
+        permutations(nums,used,new ArrayList<>(),result);
+        return result;  
+    }
+    private void permutations(int[] nums,boolean[] used, List<Integer> current,List<List<Integer>> result){
+        if(nums.length==current.size()){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        for(int i=0;i<nums.length;i++){
+            if(used[i]){
+                continue;
+            }
+            //prevents generating duplicate permutations
+
+            if(i>0 && nums[i]==nums[i-1] && !used[i-1]){
+                continue;
+            }
+            used[i]=true;
+            current.add(nums[i]);
+            permutations(nums,used,current,result);
+            current.remove(current.size()-1);
+            used[i]=false;
+        }
+        
+    }
+}
+//don't prefer it - unnecessary duplicates
+//Generate all permutations+Hashset
+//time-O(n*n!),auxiliary-O(n),output-O(n*k)
+class Solution {
+    public List<List<Integer>> permuteUnique(int[] nums) {
+        Set<List<Integer>> result=new HashSet<>();
+        boolean[] used = new boolean[nums.length];
+        permutations(nums,used,new ArrayList<>(),result);
+        return new ArrayList<>(result);  
+    }
+    private void permutations(int[] nums,boolean[] used, List<Integer> current,Set<List<Integer>> result){
+        if(nums.length==current.size()){
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        for(int i=0;i<nums.length;i++){
+            if(used[i]){
+                continue;
+            }
+            used[i]=true;
+            current.add(nums[i]);
+            permutations(nums,used,current,result);
+            current.remove(current.size()-1);
+            used[i]=false;
+        }
+        
+    }
+}
+
+//there is other method also hashset per recursion level -it is also good for interviews
