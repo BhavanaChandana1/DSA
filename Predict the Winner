@@ -1,0 +1,76 @@
+//Game theory=Making best possible decision while considering that your opponent is also trying to make best decision(Strategic decision-making)
+//Minimax- Is a decision making strategy commonly used in Game theory- Your turn: Maximize your advantage, Opponents turn: They will minimize your advantage.
+//Memoization-store previously calculated results
+//Tabulation-Bottom up- Instead of starting with entire array and breaking into smaller pieces, we start with smaller problems and build towards entire array
+//recursion- explore the possible moves
+//dynamic programming - Avoid repeated calculations
+
+//Optimal approach- DP(Memoization) Top down- same (i,j) range calculated multiple times
+//time-O(n^2), space-O(n^2)dp+O(n) recursion stack , n^2 -2d dp array
+//there are only n^2 possible (i,j) combinations, and each combination is calculated only once
+class Solution {
+    public boolean predictTheWinner(int[] nums) {
+        int n=nums.length;
+        Integer[][] dp=new Integer[n][n];
+        return findWinner(nums,0,n-1,dp)>=0;
+        
+    }
+    private int findWinner(int[] nums, int i, int j, Integer[][] dp){
+        if(i==j){
+            return nums[i];
+        }
+        if(dp[i][j]!=null){
+            return dp[i][j];
+        }
+        int left=nums[i]-findWinner(nums,i+1,j,dp);
+        int right=nums[j]-findWinner(nums,i,j-1,dp);
+        return dp[i][j]=Math.max(left,right);
+
+    }
+
+}
+
+//Optimal approach - DP Tabulation(Bottom up)-no recursion
+//time-O(n^2),dp space -O(n^2),stack space-O(1)
+class Solution {
+    public boolean predictTheWinner(int[] nums) {
+        int n=nums.length;
+        Integer[][] dp=new Integer[n][n];
+        //base condition
+        for(int i=0;i<n;i++){
+            dp[i][i]=nums[i];
+        }
+        //build answers for larger subarrays
+        for(int len=2;len<=n;len++){
+            for(int i=0;i<=n-len;i++){
+                int j=i+len-1;
+                int left=nums[i]-dp[i+1][j];
+                int right=nums[j]-dp[i][j-1];
+                dp[i][j]=Math.max(left,right);
+            }
+        }
+        return dp[0][n-1]>=0;
+
+    }
+
+}
+
+//Ideal -Recursion(Minimax) without dp
+//time-O(2^n) - exponential bcoz each recursive call can generate 2 more calls
+//space-O(n) bcoz maximum recursion depth - array length
+class Solution {
+    public boolean predictTheWinner(int[] nums) {
+        return findWinner(nums,0,nums.length-1)>=0;
+        
+    }
+    private int findWinner(int[] nums, int i, int j){
+        if(i==j){
+            return nums[i];
+        }
+        int left=nums[i]-findWinner(nums,i+1,j);
+        int right=nums[j]-findWinner(nums,i,j-1);
+        return Math.max(left,right);
+
+    }
+
+}
