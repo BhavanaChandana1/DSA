@@ -1,0 +1,26 @@
+//optimal- sorting+backtracing+dupliacte condition
+//there can be upto 2^n subsets , each up to n elements
+//time-O(n*2^n),auxiliary - O(n), sorting - O(n log n)
+class Solution {
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<List<Integer>> result=new ArrayList<>();
+        Arrays.sort(nums);
+        uniqueSubsets(0,nums,result,new ArrayList<>());
+        return result;
+        
+    }
+    private void uniqueSubsets(int index,int[] nums,List<List<Integer>> result, List<Integer> current){
+        result.add(new ArrayList<>(current));
+        
+        for(int i=index; i<nums.length;i++){
+            
+            //skip duplicates at same recursion level
+            if(i>index && nums[i]==nums[i-1]){
+                continue;
+            }
+            current.add(nums[i]);
+            uniqueSubsets(i+1,nums,result,current);
+            current.remove(current.size()-1);
+        }
+    }
+}
