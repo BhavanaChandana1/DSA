@@ -1,0 +1,88 @@
+//Tabulation-bottom-up dp
+//dp[i] tell us whether first i characters can be split into dictionary words
+//time-O(n^2) under usual simplified assumption of substring(O(1)) when it is O(n) it is O(n^3)
+//space-O(n) for dp array 
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        Set<String> set=new HashSet<>(wordDict);
+        int n=s.length();
+        //dp[0]-empty prefix
+        boolean[] dp=new boolean[n+1];
+        dp[0]=true;
+        for(int i=1;i<=n;i++){
+            for(int j=0;j<i;j++){
+                if(dp[j] && set.contains(s.substring(j,i))){
+                    dp[i]=true;
+                    break;
+                }
+            }
+        }
+        return dp[n];
+        
+    }
+}
+
+//Memoization-top down dp
+//time-O(n^2) when substring treated as O(1) if taken as n O(n^3),space-O(n)-for memo array and recursion stack
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        Set<String> set=new HashSet<>(wordDict);
+        Boolean[] memo=new Boolean[s.length()];
+        return solve(0,s,set,memo);
+        
+    }
+    private boolean solve(int index,String s,Set<String> set,Boolean[] memo){
+        //all characters successfully used 
+        if(index==s.length()){
+            return true;
+        }
+        //already calculated this index?
+        if(memo[index]!=null){
+            return memo[index];
+        }
+        //try all possible substrings
+        for(int i=index;i<=s.length();i++){
+            String word=s.substring(index,i);
+            if(set.contains(word)){
+                if(solve(i,s,set,memo)){
+                    memo[index]=true;
+                    return true;
+                }
+            }
+        }
+        memo[index]=false;
+        return false;
+
+    }
+}
+
+//List lookup takes O(m) comparisions in the worst case, where m is the no.of dictionary words.
+//For Hashset expected lookup time is O(1), excluding cost of hasing the string itself
+//here we use to make dictionary checks faster
+//Below code gives tle , all test cases not passed 
+//time -O(2^n*n)-generating substring O(n), 2^n no.of partitions,space-o(n) recursion
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        Set<String> set=new HashSet<>(wordDict);
+        return solve(0,s,set);
+        
+    }
+    private boolean solve(int index,String s,Set<String> set){
+        //Base case: 
+        if(index==s.length()){
+            return true;
+        }
+        //try all possible substrings
+        for(int i=index;i<=s.length();i++){
+            String word=s.substring(index,i);
+            if(set.contains(word)){
+                if(solve(i,s,set)){
+                    return true;
+                }
+            }
+        }
+        //All possibilities failed
+        return false;
+
+    }
+}
