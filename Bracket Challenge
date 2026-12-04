@@ -1,0 +1,54 @@
+//optimal-backtracking+stack
+//k=total no.of valid sequences,L=2(N+M) length of each sequence
+//time-O(k*L),auxiliary space-O(N+M)
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+    static int N,M;
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        N=sc.nextInt();
+        M=sc.nextInt();
+        StringBuilder sb= new StringBuilder();
+        char[] stack=new char[N+M];
+        generate(sb,stack,0,0,0);
+        sc.close();
+    }
+    static void generate(StringBuilder sb,char[] stack,int openP,int openB,int top){
+        if(sb.length()==2*(N+M)){
+            System.out.println(sb.toString());
+            return;
+        }
+        //add open parenthesis
+        if(openP<N){
+            sb.append('(');
+            stack[top]='(';
+            generate(sb,stack,openP+1,openB,top+1);
+            sb.deleteCharAt(sb.length()-1);
+        }
+        if(top>0 && stack[top-1]=='('){;
+                char last=stack[top-1];
+                sb.append(')');
+                generate(sb,stack,openP,openB,top-1);
+                stack[top-1]=last;
+                sb.deleteCharAt(sb.length()-1);
+        }
+        //add open brace
+        if(openB<M){
+            sb.append('{');
+            stack[top]='{';
+            generate(sb,stack,openP,openB+1,top+1);
+            sb.deleteCharAt(sb.length()-1);
+        }
+        //close last opened bracket
+        if(top>0 && stack[top-1]=='{'){
+                char last=stack[top-1];
+                sb.append('}');
+                generate(sb,stack,openP,openB,top-1);
+                stack[top-1]=last;
+                sb.deleteCharAt(sb.length()-1);
+         }
+    }
+    
+}
