@@ -1,0 +1,130 @@
+//optimal solution-dfs+dp+memoization
+//time-O(n^2*k)-no.of cells-n^2,each cell calculated only once,each cell tries at most 2k jumps,path reconstruction takes O(n)
+//space-dp array-O(n^2)-next row array,nextcolumn array same,, recursion stack-O(n), answer matrix-o(n^2)
+class Solution {
+    int[][] dp,nextI,nextJ;
+    public ArrayList<ArrayList<Integer>> shortestDist(int[][] mat) {
+        // code here
+        int n=mat.length;
+        dp=new int[n][n];
+        nextI=new int[n][n];
+        nextJ=new int[n][n];
+        for(int i=0;i<n;i++){
+            Arrays.fill(dp[i],-1);
+            Arrays.fill(nextI[i],-1);
+            Arrays.fill(nextJ[i],-1);
+        }
+        if(!solve(0,0,mat,n)){
+            ArrayList<ArrayList<Integer>> ans=new ArrayList<>();
+            ArrayList<Integer> row=new ArrayList<>();
+            row.add(-1);
+            ans.add(row);
+            return ans;
+        }
+        ArrayList<ArrayList<Integer>> ans=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            ArrayList<Integer> row=new ArrayList<>();
+            for(int j=0;j<n;j++){
+                row.add(0);
+            }
+            ans.add(row);
+        }
+        //reconstruct the path
+        int i=0,j=0;
+        while(true){
+            ans.get(i).set(j,1);
+            if(i==n-1 && j==n-1){
+                break;
+            }
+            int ni=nextI[i][j];
+            int nj=nextJ[i][j];
+            i=ni;
+            j=nj;
+        }
+        return ans;
+        
+    }
+    boolean solve(int i,int j,int[][] mat,int n){
+        if(i>=n||j>=n||mat[i][j]==0){
+            return false;
+        }
+        if(i==n-1 && j==n-1){
+            return true;
+        }
+        //already calculated
+        if(dp[i][j]!=-1){
+            return dp[i][j]==1;
+        }
+        for(int k=1;k<=mat[i][j];k++){
+            //right
+            if(solve(i,j+k,mat,n)){
+                dp[i][j]=1;
+                nextI[i][j]=i;
+                nextJ[i][j]=j+k;
+                return true;
+            }
+            //down
+            if(solve(i+k,j,mat,n)){
+                dp[i][j]=1;
+                nextI[i][j]=i+k;
+                nextJ[i][j]=j;
+                return true;
+            }
+        }
+        dp[i][j]=0;
+        return false;
+    }
+    
+}
+
+//ideal-dfs +recursion+backtracking - 200/201 passed -tle
+//dfs-explore one path deeply before another
+//time-O(2^m)-exponential time bcoz same cell can be explored through multiple different paths
+//space-O(n)-recursion depth , answer matrix-O(n^2)
+class Solution {
+    public ArrayList<ArrayList<Integer>> shortestDist(int[][] mat) {
+        // code here
+        int n=mat.length;
+        ArrayList<ArrayList<Integer>> ans=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            ArrayList<Integer> row=new ArrayList<>();
+            for(int j=0;j<n;j++){
+                row.add(0);
+            }
+            ans.add(row);
+        }
+        if(solve(0,0,mat,ans,n)){
+            return ans;
+        }
+        ans.clear();
+        ArrayList<Integer> row=new ArrayList<>();
+        row.add(-1);
+        ans.add(row);
+        return ans;
+    }
+    boolean solve(int i,int j,int[][] mat,ArrayList<ArrayList<Integer>> ans,
+    int n){
+        if(i>=n||j>=n||mat[i][j]==0){
+            return false;
+        }
+        if(i==n-1 && j==n-1){
+            ans.get(i).set(j,1);
+            return true;
+        }
+        ans.get(i).set(j,1);
+        for(int k=1;k<=mat[i][j];k++){
+            //right
+            if(solve(i,j+k,mat,ans,n)){
+                return true;
+            }
+            //down
+            if(solve(i+k,j,mat,ans,n)){
+                return true;
+            }
+        }
+        //backtrack
+        ans.get(i).set(j,0);
+        return false;
+    }
+    
+}
