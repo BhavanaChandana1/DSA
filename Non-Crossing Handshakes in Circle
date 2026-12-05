@@ -1,0 +1,70 @@
+//optimal approach-bottom up dp(tabulation)
+//time-O(m^2)-2 loops,space-O(m)-arraysize
+class Solution {
+    static int count(int n) {
+        if(n%2!=0)
+            return 0;
+        int m=n/2;
+        int[] dp=new int[m+1];
+        dp[0]=1;
+       
+        for(int i=1;i<=m;i++){
+            //left*right
+            dp[i]=0;
+            for(int j=0;j<i;j++){
+                dp[i]+=dp[j]*dp[i-1-j];
+            }
+        }
+        return dp[m];
+        
+    }
+}
+
+//better approach-recursion+memoization
+//time-O(m^2),space-O(m)-recursion stack,dp array
+class Solution {
+    static int count(int n) {
+        if(n%2!=0)
+            return 0;
+        int m=n/2;
+        int[] dp=new int[m+1];
+        Arrays.fill(dp,-1);
+        return solve(m,dp);
+        
+    }
+    static int solve(int m,int[] dp){
+        if(m==0)//base(one way of doing nothing)
+            return 1;
+        if(dp[m]!=-1) 
+            return dp[m];
+        int ans=0;
+        for(int i=0;i<m;i++){
+            //left*right
+            ans+=solve(i,dp)*solve(m-1-i,dp);
+        }
+        return dp[m]=ans;
+        
+    }
+}
+
+//ideal approach-recursion
+//time-O(3^m),space-O(m)
+class Solution {
+    static int count(int n) {
+        if(n%2!=0)
+            return 0;
+        return solve(n/2);
+        
+    }
+    static int solve(int m){
+        if(m==0)//base(one way of doing nothing)
+            return 1;
+        int ans=0;
+        for(int i=0;i<m;i++){
+            //left*right
+            ans+=solve(i)*solve(m-1-i);
+        }
+        return ans;
+        
+    }
+}
