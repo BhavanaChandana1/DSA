@@ -1,0 +1,97 @@
+//optimal approach-backtracking(dfs+pruning)
+//each of four segments can have at most 3 possible lengths#Maximum combinations=3^4=81
+//each completed ip address have atmost 15 chars=time=O(3^4*15)=O(1)(for fixed IPv4 constraints)
+//auxiliary space-O(1) bcoz recursion depth is atmost 4 and string builder has bounded length
+//output space-O(15k)=O(k)
+class Solution {
+    public List<String> restoreIpAddresses(String s) {
+       List<String> ans=new ArrayList<>();
+       if(s.length()<4 || s.length()>12){
+        return ans;
+       }
+       backtrack(s,0,0,new StringBuilder(),ans);
+       return ans;
+    }
+    private void backtrack(String s,int index,int segments,StringBuilder path,List<String> ans){
+        //four segments completed
+        if(segments==4){
+            if(index==s.length()){
+                ans.add(path.toString());
+            }
+            return;
+        }
+        //pruning
+        int remaining=s.length()-index;
+        int required=4-segments;
+        if(remaining<required || remaining>required*3){
+            return;
+        }
+        //try segment lengths 1,2,3
+        for(int len=1;len<=3;len++){
+            if(index+len>s.length()){
+                break;
+            }
+            //leading zero check
+            if(len>1 && s.charAt(index)=='0'){
+                break;
+            }
+            String part=s.substring(index,index+len);
+            int num=Integer.parseInt(part);
+            //invalid segment
+            if(num>255){
+                break;
+            }
+            int oldLength=path.length();
+            if(segments>0){
+                path.append(".");
+            }
+            path.append(part);
+            backtrack(s,index+len,segments+1,path,ans);
+            //undo current choice
+            path.setLength(oldLength);
+        }
+    }
+}
+
+
+//Ideal approach-Brute force
+//generate all possible combinations of 3 dots in the string and check whether resulting four segments form a valid ip address
+//time-(O(n^3) -loops),validation and substring construction O(n) per candidate so O(n^4)
+//output space-O(15k)-k no.of valid Ip addresses,each valid ip 4 segments and 3 dots.each segment contain atmost 3 digits(3*4(digits)+3(dots))=15=O(k)
+class Solution {
+    public List<String> restoreIpAddresses(String s) {
+        List<String> ans=new ArrayList<>();
+        int n=s.length();
+        //need at least 4 and at most 12 digits
+        if(n<4 || n>12){
+            return ans;
+        }
+        for(int i=1;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                for(int k=j+1;k<n;k++){
+                    String a=s.substring(0,i);
+                    String b=s.substring(i,j);
+                    String c=s.substring(j,k);
+                    String d=s.substring(k);
+                    if(isValid(a) && isValid(b) && isValid(c) && isValid(d)){
+                        ans.add(a+"."+b+"."+c+"."+d);
+                    }
+                }
+            }
+        }
+        return ans;
+    }
+    private boolean isValid(String part){
+        //segmented length must be 1 to 3
+        if(part.length()<1||part.length()>3){
+            return false;
+        }
+        //leading zero is invalid
+        if(part.length()>1 && part.charAt(0)=='0'){
+            return false;
+        }
+        //value  must be<=255
+        int num=Integer.parseInt(part);
+        return num<=255;
+    }
+}
