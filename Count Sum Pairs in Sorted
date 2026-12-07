@@ -1,0 +1,59 @@
+//optimal approach-2pointers
+//time-O(n)- while loop inside while loop,nested loops dont always means O(n^2)-imp is how many times inner loop executes in total
+//outer while-moves pointers,inner while skips duplicates
+//space-O(1)
+class Solution {
+    int countPairs(int arr[], int target) {
+       int left=0;
+       int right=arr.length-1;
+       int count=0;
+       while(left<right){
+           int sum=arr[left]+arr[right];
+           if(sum<target){
+               left++;
+           }else if(sum>target){
+               right--;
+           }else{
+               //found valid pair
+               if(arr[left]==arr[right]){
+                   int n=right-left+1;
+                   count+=n*(n-1)/2;
+                   break;
+               }
+               int leftCount=1;
+               int rightCount=1;
+               while(left+1<right && arr[left]==arr[left+1]){
+                   leftCount++;
+                   left++;
+               }
+               while(right-1>left && arr[right]==arr[right-1]){
+                   rightCount++;
+                   right--;
+               }
+               count+=leftCount*rightCount;
+               left++;
+               right--;
+           }
+       }
+       return count;
+    }
+}
+
+
+//brute force-1110/1111 passed tle
+//time-O(n^2),space-O(1)
+class Solution {
+    int countPairs(int arr[], int target) {
+        int count=0;
+         for(int i=0;i<arr.length;i++){
+            for(int j=i+1;j<arr.length;j++){
+                     if(arr[i]+arr[j]==target){
+                                count++;
+                            }
+
+                    }
+        }
+               
+       return count;
+    }
+}
