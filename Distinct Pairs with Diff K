@@ -1,0 +1,77 @@
+//2 pointers approach after sorting the array
+//time-O(n log n)-sorting,2 pointer traversal-O(n)
+//auxiliary space-O(1)-2 pointers constant space,java sorting implementation may use additional stack space
+class Solution {
+    public int countPairs(int[] arr, int k) {
+       Arrays.sort(arr);
+       int i=0,j=1;
+       int count=0;
+       int n=arr.length;
+       while(j<n){
+           if(i==j){
+               j++;
+               continue;
+           }
+           int diff=arr[j]-arr[i];
+           if(diff==k){
+               count++;
+               int a=arr[i];
+               int b=arr[j];
+              //avoid duplicates
+               while(i<n && arr[i]==a)i++;
+               while(j<n && arr[j]==b)j++;
+           }else if(diff<k){
+               j++;
+           }else{
+               i++;
+           }
+       }
+       return count;
+    }
+}
+
+
+//optimal approach-hashmap
+//time-O(n)-building hasmap-O(n),iterating O(n) in worst case,hashmap lookup takes O(1) on average
+//space-O(n)-in worst case,all array elements unique, hashmap stores atmost n elements
+class Solution {
+    public int countPairs(int[] arr, int k) {
+       HashMap<Integer,Integer> map=new HashMap<>();
+       //store frequency of elements
+       for(int num:arr){
+           map.put(num,map.getOrDefault(num,0)+1);
+       }
+       int count=0;
+       //check distinct pairs
+       for(int num:map.keySet()){
+           if(k==0){
+               if(map.get(num)>=2){
+                   count++;
+               }
+           }else{
+               if(map.containsKey(num+k)){
+                   count++;
+               }
+           }
+       }
+       return count;
+    }
+}
+
+//Brute force
+//time-O(n^2),space-O(n)
+class Solution {
+    public int countPairs(int[] arr, int k) {
+       Set<String> set=new HashSet<>();
+       for(int i=0;i<arr.length;i++){
+           for(int j=i+1;j<arr.length;j++){
+               if(Math.abs(arr[i]-arr[j])==k){
+                   int a=Math.min(arr[i],arr[j]);
+                   int b=Math.max(arr[i],arr[j]);
+                   set.add(a+","+b);
+               }
+           }
+       }
+       return set.size();
+    }
+}
