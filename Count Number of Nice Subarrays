@@ -1,0 +1,30 @@
+//optimal:Sliding window- atmost k techinque:Interview approach
+
+
+//prefix sum+hashmap
+//prefix sum represents cumulative sum from beginning of array upto current index
+//for this problem,instead of adding actual numbers,we add 1 when num is odd and 0 when it is even
+Not doing now ,also optimal,have to learn it in future//powerful pattern
+
+
+//brute force-generate all possible subarrays-23/38 passed
+//time-O(n^2)-2 nested loops
+space-O(1)-only few variables
+class Solution {
+    public int numberOfSubarrays(int[] nums, int k) {
+        int n=nums.length;
+        int count=0;
+        for(int i=0;i<n;i++){
+            int oddCount=0;
+            for(int j=i;j<n;j++){
+                if(nums[j]%2!=0){
+                    oddCount++;
+                }
+                if(oddCount==k){
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+}
