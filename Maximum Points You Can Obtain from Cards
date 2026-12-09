@@ -1,0 +1,79 @@
+//optimal-2 pointers/Incremental sum-recommended interview approach
+//select all k cardsfrom left,calculate their sum,now remove one card from left and add one card from righ,update max sum,repeat until all k cards
+//time-O(k)-we calculate initial sum in O(k) and perform k replacements in O(k)
+//space - O(1)-no additional array,map or data structure
+class Solution {
+    public int maxScore(int[] cardPoints, int k) {
+        int n=cardPoints.length;
+        //take all k cards from left
+        int sum=0;
+        for(int i=0;i<k;i++){
+            sum+=cardPoints[i];
+        }
+        int maxSum=sum;
+        //replace left cardswith right cards
+        for(int i=0;i<k;i++){
+            sum=sum-cardPoints[k-1-i]+cardPoints[n-1-i];
+            maxSum=Math.max(maxSum,sum);
+        }
+        return maxSum;
+    }
+}
+
+
+//another optimal approach-sliding window
+//find minimum sum of continuous window of size n-k and subtract it from the total sum
+//answer=total sum-minimumwindow sum
+//time-O(n)-bcoz we traverse the array constant no.of times
+//space-O(1)-we use only variables
+class Solution {
+    public int maxScore(int[] cardPoints, int k) {
+        int n=cardPoints.length;
+        int totalSum=0;
+        for(int num:cardPoints){
+            totalSum+=num;
+        }
+        //window size remaining cards
+        int windowSize=n-k;
+        //special case-select all cards
+        if(windowSize==0){
+            return totalSum;
+        }
+        int windowSum=0;
+        //first window
+        for(int i=0;i<windowSize;i++){
+            windowSum+=cardPoints[i];
+        }
+        int minSum=windowSum;
+        //slide the window
+        for(int i=windowSize;i<n;i++){
+            windowSum+=cardPoints[i];
+            windowSum-=cardPoints[i-windowSize];
+            minSum=Math.min(minSum,windowSum);
+        }
+        return totalSum-minSum;
+    }
+}
+
+
+//Brute Force-40/41 tle
+//time complexity-O(k^2)-bcoz for each of K+1 possibilities, we recalculate upto k card values
+//space complexity-O(1),bcoz we use only few variables
+class Solution {
+    public int maxScore(int[] cardPoints, int k) {
+        int maxSum=0;
+        for(int left=0;left<=k;left++){
+            int sum=0;
+            //take left cards from beginning
+            for(int i=0;i<left;i++){
+                sum+=cardPoints[i];
+            }
+            //take remaining cards from ending
+            for(int j=cardPoints.length-(k-left);j<cardPoints.length;j++){
+                sum+=cardPoints[j];
+            }
+            maxSum=Math.max(maxSum,sum);
+        }
+        return maxSum;
+    }
+}
