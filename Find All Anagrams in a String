@@ -1,0 +1,63 @@
+//optimal:Fixed-Size sliding Window+Frequency Array:Interview approach
+//Frequency array stores how many times each character occur
+//time-O(n*26)=O(n)-each window compares 26 elements
+space-O(26)=O(1)=2 fixed-size arrays
+class Solution {
+    public List<Integer> findAnagrams(String s, String p) {
+        List<Integer> result=new ArrayList<>();
+        int n=s.length();
+        int m=p.length();
+        if(m>n){
+            return result;
+        }
+        int[] pFreq=new int[26];
+        int[] windowFreq=new int[26];
+        //build frequency of p
+        for(int i=0;i<m;i++){
+            pFreq[p.charAt(i)-'a']++;
+        }
+        //build first window
+        for(int i=0;i<m;i++){
+            windowFreq[s.charAt(i)-'a']++;
+        }
+        //check first window
+        if(Arrays.equals(pFreq,windowFreq)){
+            result.add(0);
+        }
+        //slide the window
+        for(int i=m;i<n;i++){
+            //remove outgoing
+            char outgoing=s.charAt(i-m);
+            windowFreq[outgoing-'a']--;
+            //add incoming
+            char incoming=s.charAt(i);
+            windowFreq[incoming-'a']++;
+            //compare frequencies
+            if(Arrays.equals(pFreq,windowFreq)){
+                result.add(i-m+1);
+            }
+        }
+        return result;
+    }
+}
+
+//brute force-genarate every possible substring of length p and check whether it is an anagram of p.
+//2 strings are anagrams, if they contain exactly same chars with exactly same frequencies,but order can be different
+//time-O((n-m+1)*mlog m)-sort every substring
+//space-O(m)-temporary character arrays
+class Solution {
+    public List<Integer> findAnagrams(String s, String p) {
+        List<Integer> result=new ArrayList<>();
+        char[] pArr=p.toCharArray();
+        Arrays.sort(pArr);
+        for(int i=0;i<=s.length()-p.length();i++){
+            String sub=s.substring(i,i+p.length());
+            char[] subArr=sub.toCharArray();
+            Arrays.sort(subArr);
+            if(Arrays.equals(pArr,subArr)){
+                result.add(i);
+            }
+        }
+        return result;
+    }
+}
