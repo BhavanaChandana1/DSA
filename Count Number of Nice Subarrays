@@ -1,11 +1,56 @@
 //optimal:Sliding window- atmost k techinque:Interview approach
-
+//exactly k=atMost(k)-atMost(k-1)
+//time-O(n)-even though while loop inside-each pointer only moves forward.Each element is added and remove atmost once per atMost() call
+//auxiliary space-O(1)
+class Solution {
+    public int numberOfSubarrays(int[] nums, int k) {
+        return atMost(nums,k)-atMost(nums,k-1);
+    }
+    private int atMost(int[] nums,int k){
+        int left=0;
+        int oddCount=0;
+        int count=0;
+        for(int right=0;right<nums.length;right++){
+            //expand window
+            if(nums[right]%2!=0){
+                oddCount++;
+            }
+            //shrink window if invalid
+            while(oddCount>k){
+                if(nums[left]%2!=0){
+                    oddCount--;
+                }
+                left++;
+            }
+            //count valid subarrays
+            count+=right-left+1;
+        }
+        return count;
+    }
+}
 
 //prefix sum+hashmap
 //prefix sum represents cumulative sum from beginning of array upto current index
 //for this problem,instead of adding actual numbers,we add 1 when num is odd and 0 when it is even
-Not doing now ,also optimal,have to learn it in future//powerful pattern
-
+//map.put(0,1)-before processing any elements we have encountered zero odd numbers once
+//time-O(n),space-O(n)-hashmap can storeup to n+1 different prefix counts
+class Solution {
+    public int numberOfSubarrays(int[] nums, int k) {
+        Map<Integer,Integer> map=new HashMap<>();
+        map.put(0,1);
+        int oddCount=0;
+        int count=0;
+        for(int num:nums){
+            if(num%2!=0){
+                oddCount++;
+            }
+            int required=oddCount-k;
+            count+=map.getOrDefault(required,0);
+            map.put(oddCount,map.getOrDefault(oddCount,0)+1);
+        }
+        return count;
+    }
+}
 
 //brute force-generate all possible subarrays-23/38 passed
 //time-O(n^2)-2 nested loops
