@@ -1,0 +1,40 @@
+//optimal-2 pointers
+//time-O(n)-both pointers move inward, and each element is visited at most once
+//space-O(1)
+class Solution {
+    public int maxArea(int[] height) {
+        int maxWater=0;
+        int left=0;
+        int right=height.length-1;
+        while(left<right){
+            int width=right-left;
+            int h=Math.min(height[left],height[right]);
+            maxWater=Math.max(maxWater,width*h);
+            if(height[left]<height[right]){
+                left++;
+            }else{
+                right--;
+            }
+        }
+        return maxWater;
+    }
+}
+
+
+//brute force-59/65 tle
+//time-O(n^2),space-O(1)
+//formula=(j-i)*min(height[i],height[j])
+class Solution {
+    public int maxArea(int[] height) {
+        int maxWater=0;
+        for(int i=0;i<height.length;i++)  {
+            for(int j=i+1;j<height.length;j++){
+                int width=j-i;
+                int h=Math.min(height[i],height[j]);
+                int area=width*h;
+                maxWater=Math.max(maxWater,area);
+            }
+        }
+        return maxWater;
+    }
+}
