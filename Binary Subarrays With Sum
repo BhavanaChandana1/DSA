@@ -1,0 +1,63 @@
+//optimal-sliding window atmost
+//time-O(n),space-O(1)
+class Solution {
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        return atMost(nums,goal)-atMost(nums,goal-1); 
+    }
+    private int atMost(int[] nums,int k){
+        if(k<0){
+            return 0;
+        }
+        int left=0;
+        int sum=0;
+        int count=0;
+        for(int right=0;right<nums.length;right++){
+            sum+=nums[right];
+            while(sum>k){
+                sum-=nums[left];
+                left++;
+            }
+            count+=right-left+1;
+        }
+        return count;
+    }
+}
+
+
+//prefix sum+hashmap
+//time-O(n)-onr traversal with average O(1) hashmap operations
+//space-o(n)-hasmap can store upto n+1 distinct prefix sums
+class Solution {
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        Map<Integer,Integer> map=new HashMap<>();
+        map.put(0,1);
+        int prefixSum=0;
+        int count=0;
+        for(int num:nums){
+            prefixSum+=num;
+            int remaining=prefixSum-goal;
+            count+=map.getOrDefault(remaining,0);
+            map.put(prefixSum,map.getOrDefault(prefixSum,0)+1);
+        }
+        return count;
+    }
+}
+
+
+//Brute force approach-We repeatedly examine subarrays,which can be expensive for large arrays
+//time-O(n^2),space-O(1)
+class Solution {
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        int count=0;
+        for(int i=0;i<nums.length;i++){
+            int sum=0;
+            for(int j=i;j<nums.length;j++){
+                sum+=nums[j];
+                if(sum==goal){
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+}
