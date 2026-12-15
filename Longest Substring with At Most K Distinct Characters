@@ -1,0 +1,66 @@
+//Optimal solution-Sliding window+Hashmap
+//time-O(n)-each character is added and removed at most once
+//space-O(min(n,charset))-hashmap stores character frequencies
+import java.util.*;
+import java.io.*;
+
+class Main {
+    public static int solution(String s, int k) {
+        if(k==0) return 0;
+        Map<Character,Integer> map=new HashMap<>();
+        int left=0;
+        int maxLen=0;
+        for(int right=0;right<s.length();right++){
+            char ch=s.charAt(right);
+            map.put(ch,map.getOrDefault(ch,0)+1);
+            while(map.size()>k){
+                char leftchar=s.charAt(left);
+                map.put(leftchar,map.get(leftchar)-1);
+                if(map.get(leftchar)==0){
+                    map.remove(leftchar);
+                }
+                left++;
+            }
+            maxLen=Math.max(maxLen,right-left+1);
+        }
+        return maxLen;
+    }
+    
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String s = br.readLine().trim();
+        int k = Integer.parseInt(br.readLine().trim());
+        System.out.println(solution(s, k));
+    }
+}
+
+//Brute force-
+//time-O(n^2)-2nested loops
+//space-O(min(n,charset))-hashset stores distinct characters
+import java.util.*;
+import java.io.*;
+
+class Main {
+    public static int solution(String s, int k) {
+        int maxLen=0;
+        for(int i=0;i<s.length();i++){
+            Set<Character> set=new HashSet<>();
+            for(int j=i;j<s.length();j++){
+				set.add(s.charAt(j));
+                if(set.size()<=k){
+                    maxLen=Math.max(maxLen,j-i+1);                    
+                }else{
+                    break;
+                }
+            }
+        }
+        return maxLen;
+    }
+    
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String s = br.readLine().trim();
+        int k = Integer.parseInt(br.readLine().trim());
+        System.out.println(solution(s, k));
+    }
+}
