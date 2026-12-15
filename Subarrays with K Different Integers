@@ -1,0 +1,52 @@
+//Optimal approach-Sliding window
+//We cannot directly calculate exactly k distinct using normal sliding window
+//Mathematical Formula: Exactly(k)=AtMost(k)-AtMost(k-1);
+//maintain a sliding window , left-starting index,right-ending index
+//time-O(n)-right moves only 0 to n-1 only once,left also moves forward only never backward,across entire execution , each pointer moves atmost n times=O(n+n)=O(n)
+//space-O(n)
+class Solution {
+    public int subarraysWithKDistinct(int[] nums, int k) {
+        return atMost(nums,k)-atMost(nums,k-1);
+    }
+    private int atMost(int[] nums,int k){
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int left=0;
+        int count=0;
+        for(int right=0;right<nums.length;right++){
+            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
+            while(map.size()>k){
+                int value=nums[left];
+                map.put(value,map.get(value)-1);
+                if(map.get(value)==0){
+                    map.remove(value);
+                }
+                left++;
+            }
+            count+=right-left+1;
+        }
+        return count;
+    }
+}
+
+
+//Brute force-46/57 tle
+//Time-O(n^2),Space-O(k)-hashset stores atmost k+1 distinct elements before breaking
+class Solution {
+    public int subarraysWithKDistinct(int[] nums, int k) {
+     int count=0;
+     for(int i=0;i<nums.length;i++){
+        HashSet<Integer> set=new HashSet<>();
+        for(int j=i;j<nums.length;j++){
+            //if(!set.contains(nums[j])){
+            set.add(nums[j]);
+            //}
+            if(set.size()==k){
+                count++;
+            }else if(set.size()>k){
+                break;
+            }
+        }
+     } 
+     return count;
+    }
+}
