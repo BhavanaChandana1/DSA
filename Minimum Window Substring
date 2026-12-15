@@ -1,0 +1,70 @@
+//optimal approach-sliding window+Frequency Array
+//time-O(m+n), building frequency array O(n),right moves 0 to m-1>O(m), left moves from 0 to m-1 atmost O(m)=O(m+m+n)=O(m+n)
+//space-O(1)-frequency arrays have fixed size 128
+class Solution {
+    public String minWindow(String s, String t) {
+        if(s.length()<t.length())
+            return "";
+        int[]need=new int[128];
+        for(char c:t.toCharArray()){
+            need[c]++;
+        }
+        int left=0,start=0;
+        int min=Integer.MAX_VALUE;
+        int required=t.length();
+        for(int right=0;right<s.length();right++){
+            char c=s.charAt(right);
+            if(need[c]>0)
+                required--;
+            need[c]--;
+            while(required==0){
+                if(right-left+1<min){
+                    min=right-left+1;
+                    start=left;
+                }
+                char ch=s.charAt(left++);
+                need[ch]++;
+                if(need[ch]>0)
+                    required++;
+            }
+        }
+        return min==Integer.MAX_VALUE? "":s.substring(start,start+min);   
+    }
+}
+
+//brute force-265/268 tle
+//time-O(n)+O(m^2*128)=>O(n+m^2)
+//space-O(1)
+class Solution {
+    public String minWindow(String s, String t) {
+        if(s.length()<t.length())
+            return "";
+        int[]need=new int[128];
+        for(char c:t.toCharArray()){
+            need[c]++;
+        }
+        int min=Integer.MAX_VALUE,start=-1;
+        for(int i=0;i<s.length();i++){
+            int[] window=new int[128];
+            for(int j=i;j<s.length();j++){
+                window[s.charAt(j)]++;
+                boolean valid=true;
+                for(int k=0;k<128;k++){
+                    if(window[k]<need[k]){
+                        valid=false;
+                        break;
+                    }
+                }
+                if(valid){
+                    if(j-i+1<min){
+                        min=j-i+1;
+                        start=i;
+                    }
+                    break;
+                }
+            }
+        }
+        return start==-1?"":s.substring(start,start+min);
+
+    }
+}
