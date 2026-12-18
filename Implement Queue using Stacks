@@ -1,0 +1,91 @@
+//optimal-Lazy Transfer-Instead of transferring elements every time,transfer them only when outputstack is empty-//bcoz transferring while outputStack already contains elements would disturb existing queue order
+//space-O(n),//time-push-O(1),empty-O(1),pop-O(1) amortized,peek-O(1)-amortized
+//amortized means average cost per operation over a sequence of operations,it doesn't mean calculating avg of one operation's runtime
+//Some operations may be expensive,while most operations are cheap
+class MyQueue {
+    Stack<Integer> inputStack;
+    Stack<Integer> outputStack;
+    public MyQueue() {
+        inputStack=new Stack<>();
+        outputStack=new Stack<>();    
+    }
+    
+    public void push(int x) {
+        inputStack.push(x);    
+    }
+    
+    public int pop() {
+        if(outputStack.isEmpty()){
+            while(!inputStack.isEmpty()){
+                outputStack.push(inputStack.pop());
+            }
+        }
+        return outputStack.pop();
+    }
+    
+    public int peek() {
+        if(outputStack.isEmpty()){
+            while(!inputStack.isEmpty()){
+                outputStack.push(inputStack.pop());
+            }
+        }
+        return outputStack.peek();
+    }
+    
+    public boolean empty() {
+        return inputStack.isEmpty() && outputStack.isEmpty();  
+    }
+}
+
+/**
+ * Your MyQueue object will be instantiated and called as such:
+ * MyQueue obj = new MyQueue();
+ * obj.push(x);
+ * int param_2 = obj.pop();
+ * int param_3 = obj.peek();
+ * boolean param_4 = obj.empty();
+ */
+
+
+//ideal:18/23 passed- Transfer elements whenever needed
+//complextity-space-O(n)-both stacks together store atmost n elements
+//time-push-O(1),pop()-O(n),peek-O(n),empty-O(1)
+class MyQueue {
+    Stack<Integer> inputStack;
+    Stack<Integer> outputStack;
+    public MyQueue() {
+        inputStack=new Stack<>();
+        outputStack=new Stack<>();    
+    }
+    
+    public void push(int x) {
+        inputStack.push(x);    
+    }
+    
+    public int pop() {
+        while(!inputStack.isEmpty()){
+            outputStack.push(inputStack.pop());
+        }
+        return outputStack.pop();
+    }
+    
+    public int peek() {
+        while(!inputStack.isEmpty()){
+            outputStack.push(inputStack.pop());
+        }
+        return outputStack.peek();
+    }
+    
+    public boolean empty() {
+        return inputStack.isEmpty() && outputStack.isEmpty();  
+    }
+}
+
+/**
+ * Your MyQueue object will be instantiated and called as such:
+ * MyQueue obj = new MyQueue();
+ * obj.push(x);
+ * int param_2 = obj.pop();
+ * int param_3 = obj.peek();
+ * boolean param_4 = obj.empty();
+ */
