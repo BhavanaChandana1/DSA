@@ -1,0 +1,42 @@
+//optimal-Monotonic stack//previous and next smaller element
+//time-O(n),space-O(n)
+class Solution {
+    public int largestRectangleArea(int[] heights) {
+        Stack<Integer> stack=new Stack<>();
+        int n=heights.length;
+        int maxArea=0;
+        for(int i=0;i<=n;i++){
+            int currentHeight=(i==n)?0:heights[i];
+            while(!stack.isEmpty() && heights[stack.peek()]>currentHeight){
+                int height=heights[stack.pop()];
+                int nse=i;
+                int pse=stack.isEmpty()?-1:stack.peek();
+                int width=nse-pse-1;
+                int area=height*width;
+                maxArea=Math.max(maxArea,area);
+            }
+            stack.push(i);
+        }
+        return maxArea;
+    }
+}
+
+
+//ideal-brute force-91/99-tle
+//concept: Consider every possible starting bar and expand towards the right
+class Solution {
+    public int largestRectangleArea(int[] heights) {
+        int n=heights.length;
+        int maxArea=0;
+        for(int i=0;i<n;i++){
+            int minHeight=Integer.MAX_VALUE;
+            for(int j=i;j<n;j++){
+                minHeight=Math.min(minHeight,heights[j]);
+                int width=j-i+1;
+                int area=minHeight*width;
+                maxArea=Math.max(maxArea,area);
+            }
+        }  
+        return maxArea;
+    }
+}
