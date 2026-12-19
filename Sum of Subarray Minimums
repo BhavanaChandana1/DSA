@@ -1,0 +1,60 @@
+//very imp Monotonic stack problem
+//optimal
+//Monotonic stack>PSE+NSE+Contribution technique
+//pse-strictly smaller,nse-next smaller element-smaller than or equal-this asymmetric handling prevents duplicates minimums from being counted more than once
+//i-pse=no.of choices for starting position,nse-i=no.of choices for the ending position
+//time-O(n),space-o(n)
+class Solution {
+    public int sumSubarrayMins(int[] arr) {
+       int n=arr.length;
+       int mod=1_000_000_007;
+       int[] pse=new int[n];
+       int[] nse=new int[n];
+       Stack<Integer> st=new Stack<>();
+       //previous smaller element
+       for(int i=0;i<n;i++){
+            while(!st.isEmpty() && arr[st.peek()]>=arr[i]){
+                st.pop();
+            }
+            pse[i]=st.isEmpty()?-1:st.peek();
+            st.push(i);
+       }
+       st.clear();
+       //next smaller element(or equal)
+       for(int i=n-1;i>=0;i--){
+            while(!st.isEmpty() && arr[st.peek()]>arr[i]){
+                st.pop();
+            }
+            nse[i]=st.isEmpty()?n:st.peek();
+            st.push(i);
+       }
+       //calculate contribution
+       long sum=0;
+       for(int i=0;i<n;i++){
+            long left=i-pse[i];
+            long right=nse[i]-i;
+            long contribution=(long) arr[i]*left*right;
+            sum=(sum+contribution)%mod;
+       }
+       return (int) sum;
+    }
+}
+
+
+//brute force-11/144 pass-tle
+//time-O(n^2),space-O(1)
+class Solution {
+    public int sumSubarrayMins(int[] arr) {
+        int n=arr.length;
+        long sum=0;
+        int mod=1_000_000_007;
+        for(int i=0;i<n;i++){
+            int min=arr[i];
+            for(int j=i;j<n;j++){
+                min=Math.min(min,arr[j]);
+                sum=(sum+min)%mod;
+            }
+        }
+        return (int) sum;
+    }
+}
