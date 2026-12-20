@@ -1,0 +1,52 @@
+//need all ones(Maximum rectangle 1s in binary matrix)
+
+//ideAL APPROACH-BRUTE FORCE-4/15 pass
+//convert every matrix into histogram heights,for every histogram , check all possible subarrays,find min height in each subarray,calculate area=min height*width,return max area
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+    
+    public static int largestRectangle(int[] heights){
+        int maxArea=0;
+        int n=heights.length;
+        for(int i=0;i<n;i++){
+            int minHeight=Integer.MAX_VALUE;
+            for(int j=i;j<n;j++){
+                minHeight=Math.min(minHeight,heights[j]);
+                int width=j-i+1;
+                int area=minHeight*width;
+                maxArea=Math.max(maxArea,area);
+            }
+        }
+        return maxArea;
+        
+    }
+
+    public static void main(String[] args) {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int[][] matrix=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                matrix[i][j]=sc.nextInt();
+            }
+        }
+        int[] heights=new int[m];
+        int maxArea=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(matrix[i][j]==1){
+                    heights[j]++;
+                }else{
+                    heights[j]=0;
+                }
+            }
+            maxArea=Math.max(maxArea,largestRectangle(heights));
+        }
+        System.out.println(maxArea);
+        sc.close();
+    }
+}
