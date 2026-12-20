@@ -1,0 +1,77 @@
+//optimal-last occurence+monotonic stack//greedy removal
+//last-occurence implementation is often preferred bcoz its condition directly expresses the greedy decision-can i find this character again later?
+//instead of counting how many times a character appears, we store its last index.Both approaches use same greedy logic
+//time-O(n),space-O(1)
+//time-calculate last occurence-O(n),traverse string-O(n),stack operations-O(n) total,build result-O(26)
+//even if input contains 100,000 characters,the stack cannot contain more than 26 different characters
+class Solution {
+    public String removeDuplicateLetters(String s) {
+        int[] last=new int[26];
+        boolean[] visited=new boolean[26];
+        //step 1:store last occurence
+        for(int i=0;i<s.length();i++){
+            last[s.charAt(i)-'a']=i;
+        }
+        //step 2:create stack
+        Stack<Character> stack=new Stack<>();
+        //step 3:Traverse the string
+        for(int i=0;i<s.length();i++){
+            char c=s.charAt(i);
+            //skip if already present
+            if(visited[c-'a']){
+                continue;
+            }
+            //remove larger characters
+            while(!stack.isEmpty() && stack.peek()>c && last[stack.peek()-'a']>i){
+                char removed=stack.pop();
+                visited[removed-'a']=false;
+            }
+            stack.push(c);
+            visited[c-'a']=true;
+        }
+        //step 4:build answer
+        StringBuilder result=new StringBuilder();
+        for(char c:stack){
+            result.append(c);
+        }
+        return result.toString();
+    }
+}
+
+//ideal:frequency array+stack
+//time-O(n),space-O(1)
+//time-freq array initialization-O(1),count char frequencies-o(n),visited array intialization-O(1),traverse string +stack operations-O(n) amortized,build result-o(26)-O(1)
+//space-freq array(26)-O(1),visited array(26)-O(1),stack(maximum 26 unique letters)-O(1),StringBuilder(maximum 26 letters)-O(1)
+class Solution {
+    public String removeDuplicateLetters(String s) {
+        int[] freq=new int[26];
+        boolean[] visited=new boolean[26];
+        //step 1:count frequency
+        for(char c:s.toCharArray()){
+            freq[c-'a']++;
+        }
+        //step 2:create stack
+        Stack<Character> stack=new Stack<>();
+        //step 3: process every character
+        for(char c:s.toCharArray()){
+            freq[c-'a']--;
+            //already present-skip
+            if(visited[c-'a']){
+                continue;
+            }
+            //remove larger charcters if they appear later
+            while(!stack.isEmpty() && stack.peek()>c && freq[stack.peek()-'a']>0){
+                char removed=stack.pop();
+                visited[removed-'a']=false;
+            }
+            stack.push(c);
+            visited[c-'a']=true;
+        }
+        //step 4:build answer
+        StringBuilder result=new StringBuilder();
+        for(char c:stack){
+            result.append(c);
+        }
+        return result.toString();
+    }
+}
