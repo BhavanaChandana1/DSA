@@ -1,0 +1,108 @@
+//optimal-2 pointers
+//we eliminate people who cannot posiibly be celebrities
+//time-O(n),space-O(1)
+class Solution {
+    public int celebrity(int mat[][]) {
+        // code here
+        int n=mat.length;
+        int i=0;
+        int j=n-1;
+        //step 1: find a possible celebrity
+        while(i<j){
+            if(mat[i][j]==1){
+                i++;
+            }else{
+                j--;
+            }
+        }
+        //step 2: verify the candidate
+        int candidate=i;
+        for(int k=0;k<n;k++){
+            if(k==candidate){
+                continue;
+            }
+            //candidate should know nobody
+            //everone should know candidate
+            if(mat[candidate][k]==1 || mat[k][candidate]==0){
+                return -1;
+            }
+        }
+        return candidate;
+    }
+}
+
+
+//we can also do this using stack - time-O(n),space-O(n)
+//space-O(n)-bcoz we push all n people into stack
+//we push all people into stack and eliminate people who cannot be celebrities.
+class Solution {
+    public int celebrity(int mat[][]) {
+        // code here
+        int n=mat.length;
+        Stack<Integer> stack=new Stack<>();
+        //step 1: push everyone into stack
+        for(int i=0;i<n;i++){
+            stack.push(i);
+        }
+        //step 2: eliminate people
+        while(stack.size()>1){
+            int a=stack.pop();
+            int b=stack.pop();
+            if(mat[a][b]==1){
+                //a knows b, so a cannnot be celebrity
+                stack.push(b);
+            }else{
+                //a doesn't know b, so b cannot be celebrity
+                stack.push(a);
+            }
+        }
+        //step 3:Get possible celebrity
+        int candidate=stack.pop();
+        //step 4: verify the candidate
+        for(int k=0;k<n;k++){
+            if(k==candidate){
+                continue;
+            }
+            //candidate should know nobody
+            //everone should know candidate
+            if(mat[candidate][k]==1 || mat[k][candidate]==0){
+                return -1;
+            }
+        }
+        return candidate;
+    }
+}
+
+
+//ideal-brute force
+//time-O(n^2),auxiliary space-O(1)
+//for every person i:check their entire row:they must not know anybody else,check their entire column:everybody else must know them
+class Solution {
+    public int celebrity(int mat[][]) {
+        // code here
+        int n=mat.length;
+        for(int i=0;i<n;i++){
+            boolean knowsNobody=true;
+            boolean knownByEveryone=true;
+            for(int j=0;j<n;j++){
+                if(i==j){
+                    continue;
+                }
+                //celebrity should not know anyone
+                if(mat[i][j]==1){
+                    knowsNobody=false;
+                    break;
+                }
+                //everyone should know celebrity
+                if(mat[j][i]==0){
+                    knownByEveryone=false;
+                    break;
+                }
+            }
+            if(knowsNobody && knownByEveryone){
+                return i;
+            }
+        }
+        return -1;
+    }
+}
