@@ -1,0 +1,27 @@
+//optimal-monotonic deque(sliding window+monotonic decreasing queue)-deque-double ended queue
+//time-O(n)-although there are nested while loops, every index enters deque at most once and leaves deque at most once
+//auxiliary space-O(k),output space-O(n-k+1)
+class Solution {
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        int n=nums.length;
+        int[] result=new int[n-k+1];
+        Deque<Integer> deque=new ArrayDeque<>(); 
+        for(int i=0;i<n;i++){
+            //1.remove indices outside window-expired
+            while(!deque.isEmpty() && deque.peekFirst()<=i-k){
+                deque.pollFirst();
+            }
+            //2 remove smaller or equal elemnts
+            while(!deque.isEmpty() && nums[deque.peekLast()]<=nums[i]){
+                deque.pollLast();
+            }
+            //3.add current index
+            deque.offerLast(i);
+            //4.store maximum for completed window
+            if(i>=k-1){
+                result[i-k+1]=nums[deque.peekFirst()];
+            }
+        }
+        return result;
+    }
+}
