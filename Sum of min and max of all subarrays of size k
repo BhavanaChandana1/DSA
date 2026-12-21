@@ -1,0 +1,87 @@
+//optimal-sliding window+monotonic deque
+//time-o(n)-every index enters and leaves each deque at most once
+//auxiliary space-O(k)-each deque stores at most k indices
+//we use 2 arraydeque, mindeque-maintain indices in increasing order of values,maxdeque-Maintains indices in decreasing order of values
+//we store indices instead of values bcoz to identify and remove elements that are outside current window
+import java.util.Deque;
+import java.util.LinkedList;
+public class Geeks {
+
+    
+    public static int SumOfKsubArray(int arr[] , int k) 
+    { 
+        int n=arr.length;
+      	if(k<=0||k>n){
+          return 0;
+        }
+      Deque<Integer> minDeque=new ArrayDeque<>();
+      Deque<Integer> maxDeque=new ArrayDeque<>();
+      long sum=0;
+      for(int i=0;i<n;i++){
+        //1. remove expired indices
+        while(!minDeque.isEmpty() && minDeque.peekFirst()<=i-k){
+          minDeque.pollFirst();
+      	}
+         while(!maxDeque.isEmpty() && maxDeque.peekFirst()<=i-k){
+          maxDeque.pollFirst();
+      	}
+        //2.maintain increasing order for minimum deque
+        while(!minDeque.isEmpty() && arr[minDeque.peekLast()]>=arr[i]){
+          	minDeque.pollLast();
+        }
+        //3.maintain decreasing order for maximum deque
+        while(!maxDeque.isEmpty() && arr[maxDeque.peekLast()]<=arr[i]){
+          	maxDeque.pollLast();
+        }
+        //4.insert current index
+        minDeque.offerLast(i);
+        maxDeque.offerLast(i);
+        //5.Calculate sum for complete window
+        if(i>=k-1){
+          int min=arr[minDeque.peekFirst()];
+          int max=arr[maxDeque.peekFirst()];
+          sum+=(long) min+max;
+        }
+      }
+      return sum; 
+    } 
+
+    public static void main(String args[]) 
+    {
+        int arr[] = {2, 5, -1, 7, -3, -1, -2} ; 
+        int k = 4; 
+        System.out.println(SumOfKsubArray(arr, k));
+    }
+}
+
+
+//brute force
+//time-O(N*k),space-O(1)
+import java.util.Arrays;
+
+class GFG {
+    // Returns sum of min and max element of all subarrays
+    // of size k
+    static int SumOfKsubArray(int[] arr, int N, int k) {
+        if(k<=0||k>n) return 0;
+        long sum = 0;
+        for (int i = 0; i <= N-k; i++) {
+            int maxi = Integer.MIN_VALUE;
+            int mini = Integer.MAX_VALUE;
+            for (int j = i; j < i+k; j++) {
+               mini=Math.min(mini,arr[j]); 
+               maxi=Math.max(maxi,arr[j]);
+            }
+          sum+=(long)mini+maxi;
+        }
+        return sum;
+    }
+
+    // Driver program to test above functions
+    public static void main(String[] args) {
+        int[] arr = {2, 5, -1, 7, -3, -1, -2};
+        int N = arr.length;
+        int k = 4;
+        System.out.println(SumOfKsubArray(arr, N, k));
+    }
+}
