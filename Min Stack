@@ -1,0 +1,80 @@
+//optimal
+//stack stores all elements,minStack-Stores the minimum element at each relevant position
+//time-constructor-O(1),push-O(1),pop-O(1),top-o(1),getmin-O(1)
+//space-O(n)-mainstack-O(n),minimum stack-O(n) in worst case
+class MinStack {
+    Stack<Integer> stack;
+    Stack<Integer> minStack;
+    public MinStack() {
+        stack=new Stack<>();
+        minStack=new Stack<>();   
+    }
+    
+    public void push(int value) {
+        stack.push(value);
+        if(minStack.isEmpty() || value<=minStack.peek()){
+            minStack.push(value);
+        }
+    }
+    
+    public void pop() {
+        if(stack.peek().equals(minStack.peek())){
+            minStack.pop();
+        } 
+        stack.pop();
+    }
+    
+    public int top() {
+        return stack.peek();   
+    }
+    
+    public int getMin() {
+        return minStack.peek();   
+    }
+}
+
+
+
+ //One Stack-pair approach-optimal
+ //time-constructor-O(1),push-O(1),pop-O(1),top-o(1),getmin-O(1)
+//space-O(n)-each stack entry stores 2 integers, so total space is O(n)
+ class MinStack {
+    Stack<int[]> stack;
+    public MinStack() {
+        stack=new Stack<>();  
+    }
+    
+    public void push(int value) {
+        int min;
+        if(stack.isEmpty()){
+            min=value;
+        }else{
+            min=Math.min(value,stack.peek()[1]);
+        }
+        stack.push(new int[]{value,min});
+    }
+    
+    public void pop() {
+        stack.pop();
+    }
+    
+    public int top() {
+        return stack.peek()[0];   
+    }
+    
+    public int getMin() {
+        return stack.peek()[1];   
+    }
+}
+
+/**
+ * Your MinStack object will be instantiated and called as such:
+ * MinStack obj = new MinStack();
+ * obj.push(value);
+ * obj.pop();
+ * int param_3 = obj.top();
+ * int param_4 = obj.getMin();
+ */
+
+
+ //there is also encoded approach for this problem that is also most optimal and advanced
