@@ -1,0 +1,35 @@
+//optimal-prefix sum+Monotonic deque
+//time-O(n)-prefix sum-O(n)-traverse array once,deque insertion-o(n)-each index inserted only once,deque removal-o(n)-each index is removed atmost once,either from front or back
+//time is O(n) bcoz each element processed and inserted into deque once and removed at most once
+//space-O(n), prefix sum array-O(n), deque-o(n),other variables-O(1)
+//condition 1-remove the starting index bcoz keeping it for future endpoints cannot give shorter subarray
+//condition2-remove the older index bcoz newer index has smaller or equal prefix sum and produces shorter subarrays with equal or greater sums
+//why ans as n+1, bcoz max length n and n+1 is impossible
+class Solution {
+    public int shortestSubarray(int[] nums, int k) {
+        int n=nums.length;
+        //prefix sum
+        long[] prefix=new long[n+1];
+        for(int i=0;i<n;i++){
+            prefix[i+1]=prefix[i]+nums[i];
+        }
+        Deque<Integer> deque=new ArrayDeque<>();
+        int ans=n+1;
+        //process every prefix index
+        for(int i=0;i<=n;i++){
+            //condition 1
+            //remove from front if valid subarray found
+            while(!deque.isEmpty() && prefix[i]-prefix[deque.peekFirst()]>=k){
+                ans=Math.min(ans,i-deque.pollFirst());
+            }
+            //condition2
+            //remove useless indices from back
+            while(!deque.isEmpty() && prefix[i]<=prefix[deque.peekLast()]){
+                deque.pollLast();
+            }
+            //add current index
+            deque.offerLast(i);
+        }
+        return ans==n+1?-1:ans;
+    }
+}
