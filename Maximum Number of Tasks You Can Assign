@@ -1,0 +1,56 @@
+//optimal-Binary Search+greedy+deque
+sorting-to arrange tasks and workers,binary serach on answer-to find maximum no.of tasks(instead of checking every k , we use binary search -if k tasks assigned,smaller also possible.k cannot assigned,larger values impossible)
+grredy+deque-to decide which worker gets which task and when to use a pill
+//k-min(n,m)-no.of tasks,m-no.of workers
+sorting-O(nlogn+mlogm),binary search reduces search space by half each time-O(logk) we search b/w 0 and k
+//can assign-each worker visited once-O(k),each task inserted into deque atmost once-o(k),each task removed at most once -O(k)-deque operations(addlast,pollfirst,polllast,peekfirst-O(1) . So O(k)
+although there is while loop inside for loop,task pointer only move forward,it doesnot restart for every worker
+so O(nlogn+mlogm+klogk)=overall=O(nlogn+mlogm)//time
+//space-O(k)-deque can contain atmost k tasks
+class Solution {
+    public int maxTaskAssign(int[] tasks, int[] workers, int pills, int strength) {
+        Arrays.sort(tasks);
+        Arrays.sort(workers);
+        int left=0;
+        int right=Math.min(tasks.length,workers.length);
+        while(left<right){
+            int mid=left+(right-left+1)/2;
+            if(canAssign(tasks,workers,pills,strength,mid)){
+                left=mid;
+            }else{
+                right=mid-1;
+            }
+        }
+        return left;
+    }
+    private boolean canAssign(int[] tasks,int[] workers,int pills,int strength,int k){
+        Deque<Integer> deque=new ArrayDeque<>();
+        int taskIndex=0;
+        int usedPills=0;
+        //select k strongest workers
+        for(int i=workers.length-k;i<workers.length;i++){
+            //add tasks this worker can complete with a pill
+            while(taskIndex<k && tasks[taskIndex]<=workers[i]+strength){
+                deque.addLast(tasks[taskIndex]);
+                taskIndex++;
+            }
+            //no available task
+            if(deque.isEmpty()){
+                return false;
+            }
+            //complete easiest task without a pill
+            if(deque.peekFirst()<=workers[i]){
+                deque.pollFirst();
+            }else{
+                //need pill for the hardest available task
+                if(usedPills==pills){
+                    return false;
+                }
+                deque.pollLast();
+                usedPills++;
+            }
+        }
+        return true;
+
+    }
+}
