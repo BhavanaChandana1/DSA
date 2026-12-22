@@ -1,0 +1,80 @@
+//optimal-monotonic stack(largest rectangle in histogram)+dynamic programming(heights array)
+//each row represents largest rectangle in histogram problem
+//instead of checking every possible range,we use monotonic increasing stack
+//for each histogram,find previous smaller element(pse),find next smaller element(nse),calculate width and area//width=nse-pse-1
+//j==cols condition is sentinel,it forces remaining histogram bars to be popped and evaluated
+//time-O(R*C)-we process r rows,for every row,we process c cols,every index is pushed once and popped atmost once,so histogram processing takes O(C) per row
+//space-O(C)
+//heights represent consecutive vertical ones,not total no.of ones in column.that'swhy resetting to zero is essential
+class Solution {
+    public int maximalRectangle(char[][] matrix) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        int[] heights=new int[cols];
+        int maxArea=0;
+        for(int i=0;i<rows;i++){
+            //build histogram heights
+            for(int j=0;j<cols;j++){
+                if(matrix[i][j]=='1'){
+                    heights[j]++;
+                }else{
+                    heights[j]=0;
+                }
+            }
+           //step2:Find largest histogram rectangle
+           Stack<Integer> stack=new Stack<>();
+           for(int j=0;j<=cols;j++){
+                int currentHeight=(j==cols)?0:heights[j];
+                while(!stack.isEmpty() && heights[stack.peek()]>=currentHeight){
+                    int height=heights[stack.pop()];
+                    int width;
+                    if(stack.isEmpty()){
+                        width=j;
+                    }else{
+                        width=j-stack.peek()-1;
+                    }
+                    int area=height*width;
+                    maxArea=Math.max(maxArea,area);
+                }
+                stack.push(j);
+           }
+        }
+        return maxArea;
+    }
+}
+
+
+
+//bruteforce-Heights+BruteForce-all pass
+//time-O(R*C^2)-R-no.of rows,C-no.of columns,building heights-O(R*C),Brute force histogram-O(R*C^2)
+//space-O(C) for heights array
+class Solution {
+    public int maximalRectangle(char[][] matrix) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        int[] heights=new int[cols];
+        int maxArea=0;
+        for(int i=0;i<rows;i++){
+            //build histogram heights
+            for(int j=0;j<cols;j++){
+                if(matrix[i][j]=='1'){
+                    heights[j]++;
+                }else{
+                    heights[j]=0;
+                }
+            }
+            //brute force largest rectangle
+            for(int j=0;j<cols;j++){
+                int minHeight=Integer.MAX_VALUE;
+                for(int k=j;k<cols;k++){
+                    minHeight=Math.min(minHeight,heights[k]);
+                    int width=k-j+1;
+                    int area=minHeight*width;
+                    maxArea=Math.max(maxArea,area);
+                }
+
+            }
+        }
+        return maxArea;
+    }
+}
