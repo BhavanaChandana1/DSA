@@ -1,0 +1,56 @@
+//optimal-dfs-(recursion)
+//time-O(n)-every node is visited exactly once
+//space-O(h)-recursive call stack depends on tree height,worst case(skewed tree):O(n) auxiliary space,balanced tree:O(log n) auxiliary space
+class Solution {
+    public int maxDepth(TreeNode root) {
+      if(root==null){
+            return 0;
+      }
+      int left=maxDepth(root.left);
+      int right=maxDepth(root.right);
+      return 1+Math.max(left,right);
+    }
+}
+
+//ideal solution-BFS(level order traversal)
+//time-O(n)-every node is visited once
+space-O(w)-queue stores nodes at the current level,where w is maximum tree width
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int maxDepth(TreeNode root) {
+        if(root==null){
+            return 0;
+        }
+      Queue<TreeNode> q=new LinkedList<>();
+      q.offer(root);
+      int depth=0;
+      while(!q.isEmpty()){
+        int size=q.size();
+        for(int i=0;i<size;i++){
+            TreeNode node=q.poll();
+            if(node.left!=null){
+                q.offer(node.left);
+            }
+            if(node.right!=null){
+                q.offer(node.right);
+            }
+        }
+        depth++;
+      }
+      return depth;
+    }
+}
