@@ -1,0 +1,67 @@
+//In a BST,inorder traversal gives values in sorted ascending order,so min difference will always b/w two adjacent values in sorted sequence
+
+//optimal-inorder traversal
+//perform inorder traversal,maintain previously visited nodes value,calculate difference between current value and previous value and update minimum difference
+//time-O(N)-visit every node once,space-O(H)-recursion stack
+class Solution {
+    //class level-class variable approach
+    TreeNode prev=null;
+    int minDiff=Integer.MAX_VALUE;
+    public int getMinimumDifference(TreeNode root) {
+        inorder(root);
+        return minDiff;
+    }
+    private void inorder(TreeNode root){
+        if(root==null) return;
+        inorder(root.left);
+        if(prev!=null){
+            minDiff=Math.min(minDiff,root.val-prev.val);
+        }
+        prev=root;
+        inorder(root.right);
+    }
+}
+//time-O(N)-every node visited exactly once,each visit performs constant time operations
+//space-O(H)-recursion stack stores atmost H nodes,prev and minDiff use constant extra space
+class Solution {
+    public int getMinimumDifference(TreeNode root) {
+        TreeNode[] prev=new TreeNode[1];
+        long[] minDiff={Long.MAX_VALUE} ;
+        inorder(root,prev,minDiff)  ;
+        return (int) minDiff[0];
+    }
+    private void inorder(TreeNode root,TreeNode[] prev,long[]minDiff){
+        if(root==null) return;
+        inorder(root.left,prev,minDiff);
+        if(prev[0]!=null){
+            long diff=(long)root.val-prev[0].val;
+            minDiff[0]=Math.min(minDiff[0],diff);
+        }
+        prev[0]=root;
+        inorder(root.right,prev,minDiff);
+    }
+}
+
+//ideal-brute force-compare every pair of nodes and find minimum absolute difference
+//time-O(N^2)-inorder traversal-O(N), 2 nested loops compare every pair O(N^2)
+//space-O(N+H)-list stores N node values:o(N),recursion stack:O(H) over all space:O(N)
+class Solution {
+    public int getMinimumDifference(TreeNode root) {
+        List<Integer> list=new ArrayList<>();
+        inorder(root,list);
+        int minDiff=Integer.MAX_VALUE;
+        for(int i=0;i<list.size();i++){
+            for(int j=i+1;j<list.size();j++){
+                int diff=Math.abs(list.get(i)-list.get(j));
+                minDiff=Math.min(minDiff,diff);
+            }
+        }
+        return minDiff;     
+    }
+    private void inorder(TreeNode root,List<Integer> list){
+        if(root==null) return;
+        inorder(root.left,list);
+        list.add(root.val);
+        inorder(root.right,list);
+    }
+}
