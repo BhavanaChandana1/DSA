@@ -1,0 +1,38 @@
+//optimal-using 2 pointers(indices) instead of creating new arrays
+//time-O(N)-every array element is processed exactly once,one node created per element and each recursive call handles one element
+//space-O(logN)-auxiliary space-bcoz we always select middle element the tree is height balanced,additionally constructed stack itself occupies O(N) space
+class Solution {
+    public TreeNode sortedArrayToBST(int[] nums) {
+        return buildBST(nums,0,nums.length-1);
+    }
+    private TreeNode buildBST(int[] nums,int left,int right){
+        if(left>right){//base
+            return null;
+        }
+        int mid=left+(right-left)/2;
+        TreeNode root=new TreeNode(nums[mid]);
+        //build right and left subtrees
+        root.left=buildBST(nums,left,mid-1);
+        root.right=buildBST(nums,mid+1,right);
+        return root;
+    }
+}
+
+//ideal
+//time-O(NLogN)-at each recursion level,copying subarrays takes O(N) total and tree has O(log N) levels
+//space-O(NlogN) cumulative array allocation plus O(logN) recursion stack-each level total copied elements are O(N) in worst case and recursion tree has O(logN) levels bcoz we split approx in half
+//space-peak auxiliary space-O(N) +O(log N) recursive calls
+class Solution {
+    public TreeNode sortedArrayToBST(int[] nums) {
+        if(nums.length==0){
+            return null;
+        }
+        int mid=nums.length/2;
+        TreeNode root=new TreeNode(nums[mid]);
+        int[] left=Arrays.copyOfRange(nums,0,mid);
+        int[] right=Arrays.copyOfRange(nums,mid+1,nums.length);
+        root.left=sortedArrayToBST(left);
+        root.right=sortedArrayToBST(right);
+        return root;
+    }
+}
