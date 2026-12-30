@@ -1,0 +1,78 @@
+//optimal-dfs with maximum value
+//time-O(N)-every node visited exactly once,at each node constant time operations-compare values,update maximum,add counts
+//space-O(H)-each recursive call occupies stack space,maximum simultaneously active calls depend on tree height,balanced tree-O(logN),skewed-O(N),no additional data structure used
+class Solution {
+    public int goodNodes(TreeNode root) {
+        return dfs(root,Integer.MIN_VALUE);    
+    }
+    int dfs(TreeNode root,int maxSoFar){
+        if(root==null){
+            return 0;
+        }
+        int count=0;
+        if(root.val>=maxSoFar){
+            count=1;
+        }
+        maxSoFar=Math.max(maxSoFar,root.val);
+        count+=dfs(root.left,maxSoFar);
+        count+=dfs(root.right,maxSoFar);
+        return count;
+    }
+}
+
+//my approach
+//time-O(N)-every node visited once
+//space-O(H)-recursion stack takes O(H),no additional data structures are required
+class Solution {
+    public int goodNodes(TreeNode root) {
+        if(root==null){
+            return 0;
+        }
+        int count=0;
+        int before=Integer.MIN_VALUE;
+        return countGood(root,count,before);
+    }
+    private int countGood(TreeNode root,int count,int before){
+        if(root==null){
+            return count;
+        }
+        if(root.val>=before){
+            System.out.println(root.val);
+            count++;
+            before=root.val;
+        }
+        count=countGood(root.left,count,before);
+        count=countGood(root.right,count,before);
+        return count;
+    }
+}
+
+//ideal-dfs with path traversal
+//time-O(N*H)-for every node,we may scan upto H ancestors
+//space-O(H)-recursion stack and current path
+class Solution {
+    public int goodNodes(TreeNode root) {
+        return dfs(root,new ArrayList<>());    
+    }
+    int dfs(TreeNode root,List<Integer> path){
+        if(root==null){
+            return 0;
+        }
+        int count=0;
+        boolean good=true;
+        for(int val:path){
+            if(val>root.val){
+                good=false;
+                break;
+            }
+        }
+        if(good){
+            count++;
+        }
+        path.add(root.val);
+        count+=dfs(root.left,path);
+        count+=dfs(root.right,path);
+        path.remove(path.size()-1);
+        return count;
+    }
+}
