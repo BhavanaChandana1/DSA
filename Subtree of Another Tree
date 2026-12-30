@@ -1,0 +1,30 @@
+//there is optimal method also -serialization+KMP
+
+//ideal
+n-no.of nodes in root,m-no.of nodes in subRoot,h-height of tree
+//time-O(N*M)-isSubtree can visit all nodes,at each node issametree may compare upto M nodes
+//space-O(Hroot+HSubroot)-issubtree uses recursion stack of height hroot,issametree uses recursion stack of height hsubroot.these calls are nested so their maximum combined stack usage,for skewed trees-O(N+M) worst case auxiliary space
+class Solution {
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+    if(root==null){
+        return false;
+    }
+     if(isSameTree(root,subRoot)){
+        return true;
+     }
+     return isSubtree(root.left,subRoot)||isSubtree(root.right,subRoot);
+    }
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        if(p==null && q==null){
+            return true;
+        }
+        if(p==null || q==null){
+            return false;
+        }
+        if(p.val!=q.val){
+            return false;
+        }
+        return isSameTree(p.left,q.left) && isSameTree(p.right,q.right);
+        
+    }
+}
